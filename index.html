@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>重庆邮电大学新生答疑智能体</title>
+  <meta name="description" content="面向重庆邮电大学新生的答疑智能体，支持报到、宿舍、军训、学习、校园生活和转人工。">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="emblem">
+      <img class="emblem-img" src="./assets/cqupt-emblem.jpg" alt="">
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+    </div>
+    <div class="splash-text">
+      <p>重庆邮电大学</p>
+      <h2>新生答疑智能体</h2>
+    </div>
+  </div>
+
+  <main class="app">
+    <aside class="sidebar" aria-label="新生服务信息">
+      <section class="hero-card">
+        <div class="hero-top">
+          <img class="school-emblem" src="./assets/cqupt-emblem.jpg" alt="重庆邮电大学校徽">
+          <div>
+            <p class="eyebrow">CQUPT Freshman Guide</p>
+            <h1>重庆邮电大学<br>新生答疑智能体</h1>
+          </div>
+        </div>
+        <p class="hero-copy">报到、宿舍、军训、学习和校园生活问题，都可以在这里先问一遍。</p>
+      </section>
+
+      <section class="panel schedule-card">
+        <div class="panel-title">
+          <span class="title-dot"></span>
+          <h2>2026级重要时间</h2>
+        </div>
+        <div class="timeline">
+          <div>
+            <span>9月12日-13日</span>
+            <p>本科新生报到注册</p>
+          </div>
+          <div>
+            <span>9月16日-30日</span>
+            <p>新生军训</p>
+          </div>
+          <div>
+            <span>10月8日</span>
+            <p>正常行课</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <span class="title-dot"></span>
+          <h2>常问问题</h2>
+        </div>
+        <div class="tags">
+          <button data-prompt="2026级新生什么时候报到？">报到时间</button>
+          <button data-prompt="开学报到要准备什么？">报到准备</button>
+          <button data-prompt="重邮宿舍分为哪几个苑区？">宿舍苑区</button>
+          <button data-prompt="宿舍要带什么？">宿舍用品</button>
+          <button data-prompt="军训需要注意什么？">军训提醒</button>
+          <button data-prompt="大学学习怎么规划？">学习规划</button>
+          <button data-prompt="校园卡怎么办？">校园卡</button>
+          <button data-prompt="我想转人工，怎么联系开发者学长？">转人工</button>
+        </div>
+      </section>
+
+      <section class="panel human-card">
+        <div class="panel-title">
+          <span class="title-dot"></span>
+          <h2>转人工</h2>
+        </div>
+        <p>复杂问题、资料补充、页面出错，可以添加开发者学长微信。</p>
+        <div class="wechat-id">shz045692</div>
+        <img src="./assets/developer-wechat.jpg" alt="开发者学长微信二维码">
+      </section>
+    </aside>
+
+    <section class="chat" aria-label="聊天助手">
+      <header class="chat-header">
+        <div>
+          <p class="status"><span></span>DeepSeek 已接入 · 官网资料检索</p>
+          <h2>问问重邮新生小助手</h2>
+        </div>
+        <button id="clearBtn" type="button">清空</button>
+      </header>
+
+      <div id="messages" class="messages" aria-live="polite"></div>
+
+      <form id="chatForm" class="composer">
+        <input id="userInput" type="text" autocomplete="off" placeholder="比如：重邮宿舍分为哪几个苑区？" aria-label="输入问题">
+        <button type="submit">发送</button>
+      </form>
+    </section>
+  </main>
+
+  <div class="youbao-pet" aria-label="邮宝桌宠">
+    <div class="youbao-bubble">有问题就问我吧！</div>
+    <img src="./assets/youbao-transparent.png" alt="重庆邮电大学吉祥物邮宝">
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
