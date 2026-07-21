@@ -559,6 +559,25 @@ h2 {
   color: var(--muted);
 }
 
+.learning-card-notice {
+  align-self: flex-start;
+  max-width: min(78%, 720px);
+  padding: 10px 14px;
+  border: 1px solid #f0b5b8;
+  border-left: 4px solid var(--red);
+  border-radius: 8px;
+  color: var(--red);
+  background: #fff5f5;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.learning-card-notice a {
+  color: var(--red);
+  text-decoration: underline;
+}
+
 .sources {
   margin-top: 14px;
   padding-top: 12px;

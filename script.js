@@ -49,7 +49,9 @@ function addMessage(role, text, sources = []) {
   body.textContent = text;
   item.appendChild(body);
 
-  if (role === "assistant" && sources.length) {
+  if (role === "assistant" && sources.some((source) =>
+    source?.url && !source.url.startsWith("user-provided://")
+  )) {
     item.appendChild(createSources(sources));
   }
 
@@ -57,16 +59,29 @@ function addMessage(role, text, sources = []) {
   messages.scrollTop = messages.scrollHeight;
 }
 
+function addLearningCardNotice() {
+  const notice = document.createElement("div");
+  notice.className = "learning-card-notice";
+  notice.innerHTML = "校园卡办理提示：如需办理校园卡，请联系开发者学长：<strong>shz045692</strong>。<br>大学规划补充：可参考 <a href=\"https://b23.tv/CnML8Qi\" target=\"_blank\" rel=\"noreferrer\">B站《大学所有黑话、潜规则》</a>。课程领取活动及具体条件请以学长实际说明为准。";
+  messages.appendChild(notice);
+  messages.scrollTop = messages.scrollHeight;
+}
+
 function createSources(sources) {
   const wrapper = document.createElement("div");
   wrapper.className = "sources";
+
+  const visibleSources = sources.filter((source) =>
+    source?.url && !source.url.startsWith("user-provided://")
+  );
+  if (!visibleSources.length) return wrapper;
 
   const title = document.createElement("div");
   title.className = "sources-title";
   title.textContent = "参考来源";
   wrapper.appendChild(title);
 
-  for (const source of sources.slice(0, 6)) {
+  for (const source of visibleSources.slice(0, 6)) {
     const link = document.createElement("a");
     link.className = "source-card";
     link.href = source.url;
@@ -96,10 +111,10 @@ function fallbackReply(text) {
   );
 
   if (matched) {
-    return `${matched.answer}\n\n提示：当前没有连上后端 API，我先用本地规则回复。配置 OPENAI_API_KEY 并运行后端后，会切到“官网资料 + AI 总结”的模式。`;
+    return matched.answer;
   }
 
-  return "我先按新生入学答疑来理解你的问题。你可以问：报到要准备什么、宿舍要带什么、军训注意什么、大一学习怎么规划、校园卡怎么办。当前没有连上后端 API，所以先用本地规则回复。";
+  return "我先按新生入学答疑来理解你的问题。你可以问：报到要准备什么、宿舍要带什么、军训注意什么、大一学习怎么规划、校园卡怎么办。";
 }
 
 form.addEventListener("submit", async (event) => {
@@ -120,6 +135,9 @@ form.addEventListener("submit", async (event) => {
     const data = await askAssistant(text);
     loading.remove();
     addMessage("assistant", data.reply, data.sources || []);
+    if (/(大学规划|大学计划|学习规划|学习计划|学业规划|学业计划|专业规划|专业计划|学习安排)/.test(text)) {
+      addLearningCardNotice();
+    }
   } catch (error) {
     loading.remove();
     addMessage("assistant", `${error.message}\n\n${fallbackReply(text)}`);
@@ -170,7 +188,7 @@ async function askAssistant(text) {
 function addWelcome() {
   addMessage(
     "assistant",
-    "你好，我是重庆邮电大学新生答疑智能体。你可以问我报到准备、宿舍生活、军训提醒、学习规划、校园卡；如果后端已配置 API Key，我会优先检索重邮官方网页并展示参考来源。"
+    "你好，我是重庆邮电大学新生答疑智能体。你可以问我报到准备、宿舍生活、军训提醒、学习规划、校园卡等问题。"
   );
 }
 
